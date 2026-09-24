@@ -39,7 +39,7 @@ const clearAttemptState = (email) => {
 };
 
 const createBlockedLoginError = (blockedUntil) => {
-  const error = new Error('Muitas tentativas incorretas. Aguarde 15 minutos para tentar novamente.');
+  const error = new Error('Muitas tentativas incorretas. Aguarde 15 minutos e tentar novamente.');
   error.code = 'LOGIN_BLOCKED';
   error.blockedUntil = blockedUntil;
   error.remainingMs = Math.max(0, blockedUntil - Date.now());
