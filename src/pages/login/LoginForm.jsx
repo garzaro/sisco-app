@@ -27,6 +27,7 @@ import {useAuth} from "@/auth/useAuth.jsx";
  * [] Estado de Carregamento (Loading): Desabilitar o botão e mostrar um spinner após o clique para evitar múltiplos envios (Double Submit).
  * [] Localstorage
  * [] Delay de 2,5s com feedback visual de "Redirecionando..."
+ * [] (Opcional) Campo de **foto de perfil / upload de imagem** 
  *
  * 2. Segurança no Frontend
  * [] Uso de HTTPS: Garantir que a aplicação rode apenas sob protocolo seguro para criptografar os dados em trânsito.

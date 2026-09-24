@@ -42,7 +42,7 @@ const AppRoutes = () => {
           </PublicLayout>
         }
       />
-      <Route path="/login-form" element={ <LoginForm /> } />
+      <Route path="/sign-in" element={ <LoginForm /> } />
       <Route path="/join/sign-up" element={ <UsuarioCreate /> } />
       <Route path="/redefinir-senha" element={ <RedefinirSenha /> } />
 

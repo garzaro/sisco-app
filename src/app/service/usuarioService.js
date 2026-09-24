@@ -56,7 +56,7 @@ function UsuarioService()  {
       }
 
       try {
-        const response = await usuarioApi.post('/autenticar', credentials);
+        const response = await usuarioApi.post('/sign-in', credentials);
         clearAttemptState(credentials.email);
         return response;
       } catch (error) {

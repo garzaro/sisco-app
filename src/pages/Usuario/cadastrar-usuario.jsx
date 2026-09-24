@@ -38,7 +38,7 @@ import {Tooltip} from "@mui/material";
  * [x] Campo **Confirmar senha**
  * [] Campo **Perfil / Tipo de usuário** (ex: select: “Administrador”, “Usuário comum”)
  * [] Campo **Ativo / Inativo** (checkbox ou switch)
- * [] (Opcional) Campo de **foto de perfil / upload de imagem**
+ * 
  *
  * 3. Validações**
  * [x] Validar campos obrigatórios antes do envio
@@ -60,7 +60,7 @@ import {Tooltip} from "@mui/material";
  * [x] Exibir carregamento (spinner ou desabilitar botão) durante o envio
  * [x] Mostrar mensagem de sucesso ao salvar
  * [x] Mostrar mensagem de erro em caso de falha - front e backend
- * [] Precisa reposicionar a mesangem do objeto de resposta, esta saindo abixo do rodape
+ * [] Precisa reposicionar a mesangem do objeto de resposta, esta saindo abaixo do rodape
  * [x] No erro o spinner ano esta saindo fica permanente
  * [x] Limpar o formulário após cadastro bem-sucedido
  * [x] (Opcional) Redirecionar o usuário após salvar

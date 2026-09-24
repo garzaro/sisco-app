@@ -7,7 +7,7 @@ export default function Hero() {
   const navigate = useNavigate();
 
   const handleLogin = () => {
-    navigate("/login-form");
+    navigate("/sign-in");
   }
 
   return (
