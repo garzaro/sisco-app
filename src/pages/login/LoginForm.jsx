@@ -8,7 +8,7 @@ import {Eye, EyeOff} from "lucide-react";
 import {FormProvider, useForm} from "react-hook-form";
 import {zodResolver} from "@hookform/resolvers/zod";
 import * as messages from "@/components/toastr/toastr.js"
-import UsuarioService from "@/app/service/usuarioService.js";
+import {AuthService} from "@/app/service/AuthService.js";
 import {SchemaLogin} from "@/components/zod/schemaUsuario.js";
 import {InputClearable, InputClearablePassword} from "@/components/input/inputClearable.jsx";
 import {Tooltip} from "@mui/material";
@@ -20,13 +20,14 @@ import {useAuth} from "@/auth/useAuth.jsx";
  * O objetivo é tornar o acesso o mais fluido possível para o usuário legítimo e o mais difícil possível para atacantes.
  * Lista dividida entre o que é essencial e o que agrega valor à experiência:
  *
+ * [] Verificar a tela inicial com o sidebar
  * [x] Campos Claros: Utilizar <label> vinculados aos inputs para acessibilidade e placeholder para contexto visual.
  * [x] Input de Senha Protegido: Usar o atributo type="password".
  * [x] Feedback de Erro Genérico: Nunca dizer "E-mail inválido" ou "Senha incorreta". Use: "E-mail ou senha incorretos". Isso evita a enumeração de usuários por atacantes.
  * [x] Botão de Ação Destacado: O botão "Entrar" deve ser o elemento visualmente mais forte da tela.
- * [] Estado de Carregamento (Loading): Desabilitar o botão e mostrar um spinner após o clique para evitar múltiplos envios (Double Submit).
+ * [x] Estado de Carregamento (Loading): Desabilitar o botão e mostrar um spinner após o clique para evitar múltiplos envios (Double Submit).
  * [] Localstorage
- * [] Delay de 2,5s com feedback visual de "Redirecionando..."
+ * [x] Delay de 2,5s com feedback visual de "Redirecionando..."
  * [] (Opcional) Campo de **foto de perfil / upload de imagem** 
  *
  * 2. Segurança no Frontend
@@ -63,7 +64,7 @@ const schema = SchemaLogin();
 
 function LoginForm () {
   const { login } = useAuth();
-  const  service = UsuarioService();
+  const service = AuthService();
   const methods = useForm({
     resolver: zodResolver(schema),
     defaultValues: {
@@ -91,8 +92,7 @@ function LoginForm () {
         password:data.password
       }).then(response => {
         const user = response.data;
-        const token = response.data.token || 'Este_token_vai_vir_do_servidor_depois'
-        login( token, user );
+        login( user );
         reset();
         setTimeout(() => navigate(destinationBack,{replace: true}), 2000);
         messages.successMessage(response.data?.message || response.data?.status );
