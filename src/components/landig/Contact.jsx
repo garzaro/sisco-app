@@ -55,10 +55,10 @@ export default function Contact() {
 
   return (
     <FormProvider {...methods} >
-      <section id="contacts" className="py-20 md:py-12 bg-zinc-900">
+      <section id="contacts" className="py-20 md:py-12 bg-background">
         {/** voltar ao topo **/}
-        <span className="text-sm mb-1 mr-12 top-26 text-blue-700 flex relative justify-end">
-          <a href="#" className="hover:text-red-300 transition-colors duration-300">
+        <span className="text-sm mb-1 mr-12 top-26 text-primary flex relative justify-end">
+          <a href="#" className="hover:text-destructive transition-colors duration-300">
             Voltar ao topo
           </a>
         </span>
@@ -71,64 +71,64 @@ export default function Contact() {
                 {/** section header **/}
                 <div className="relative h-full min-h-96 lg:min-h-full flex items-center justify-center">
                   {/* Decorative Background Shape - inset-0 */}
-                  <div className="absolute  bg-linear-to-br from-slate-900 to-zinc-700 rounded-3xl opacity-50" />
+                  <div className="absolute  bg-linear-to-br from-primary to-muted rounded-3xl opacity-50" />
                   {/* Feature Cards - Floating Animation */}
                   <div className="relative w-full max-w-md space-y-6">
 
                 </div>
                   </div>
                 <div className="text-center mb-12 ">
-                  <p className="text-2xl md:text-4xl font-bold text-gray-300 mb-4">Entre em Contato</p>
-                  <p className="text-lg text-gray-300">
+                  <p className="text-2xl md:text-4xl font-bold text-foreground mb-4">Entre em Contato</p>
+                  <p className="text-lg text-muted-foreground">
                     Alguma dúvida ou problema? <br/> Nossa equipe está pronta para ajudar você a começar ou continuar sua
                     jornada.
                   </p>
                 </div>
 
                 {/** campo nome **/}
-                <div className="block text-sm font-medium text-gray-300 mb-6">
+                <div className="block text-sm font-medium text-foreground mb-6">
                   <Label htmlFor="nome-completo">
                     Nome Completo
-                    <span className="text-red-400 font-bold text-sm"> * </span>
+                    <span className="text-destructive font-bold text-sm"> * </span>
                   </Label>
                   <Input
                     type="text"
                     {...register("nomeCompleto", { required: true })} //lidar com erros
                     placeholder="Digite seu nome completo"
                     id="nome-completo"
-                    className="w-full border-l-2 border-zinc-600 hover:border-l-red-400 shadow-sm rounded h-10
-                     text-zinc-300"
+                    className="w-full border-l-2 border-input hover:border-l-destructive shadow-sm rounded h-10
+                     text-foreground"
                   />
                 </div>
                 {/** campo email **/}
-                <div className="block text-sm font-medium text-gray-300 mb-6">
+                <div className="block text-sm font-medium text-foreground mb-6">
                   <Label htmlFor="email">
                     Email
-                    <span className="text-red-400 font-bold text-sm"> * </span>
+                    <span className="text-destructive font-bold text-sm"> * </span>
                   </Label>
                   <Input
                     type="email"
                     {...register("email", { required: true })}
                     placeholder="Digite seu e-mail"
                     id="email"
-                    className="w-full border-l-2 border-zinc-600 hover:border-l-red-400 shadow-sm rounded h-10
-                    text-zinc-300"
+                    className="w-full border-l-2 border-input hover:border-l-destructive shadow-sm rounded h-10
+                    text-foreground"
                   />
                 </div>
 
                 {/** campo mensagem **/}
-                <div className="block text-sm font-medium text-gray-300 mb-6">
+                <div className="block text-sm font-medium text-foreground mb-6">
                   <Label htmlFor="mensagem">
                     Mensagem
-                    <span className="text-red-400 font-bold text-sm"> * </span>
+                    <span className="text-destructive font-bold text-sm"> * </span>
                   </Label>
                   <Textarea
                     type="text"
                     {...register("mensagem", { required: true })}
                     placeholder="Digite sua mensagem"
                     id="mensagem"
-                    className="w-full border-l-2 border-zinc-600 hover:border-l-red-400 shadow-sm rounded h-10
-                    text-zinc-300"
+                    className="w-full border-l-2 border-input hover:border-l-destructive shadow-sm rounded h-10
+                    text-foreground"
                   />
                 </div>
 
@@ -136,7 +136,7 @@ export default function Contact() {
                   type="submit"
                   disabled={isSubmitting}
                   className="w-full flex justify-center mt-4 border border-transparent rounded text-sm
-                  font-medium text-zinc-300 bg-blue-900 hover:bg-blue-800 transition-colors"
+                  font-medium transition-colors"
                 >
                   { isSubmitting ? 'Enviando...' : 'Enviar Mensagem' }
 
@@ -144,7 +144,7 @@ export default function Contact() {
 
                 {/* AVISO DE PREENCHIMENTO OBRIGATÓRIO */}
                 {isSubmitted && errors && (
-                  <div className="w-full p-4 bg-red-500/10 border  border-red-500/50 rounded text-red-400 text-center
+                  <div className="w-full p-4 bg-destructive/10 border  border-destructive/50 rounded text-destructive text-center
                    text-sm font-bold mt-4 animate-pulse">
                     {/*CONTNINUAR COM O AVISO, TERMINAR ISSO AI MANO, DEPOIS VER A QUESTAO DO EMAIL ENVIADO*/}
                     {/*VER SE DEIXA SO UM EMAIL OU CONTINUA COMESTA FORMULARIO MESMO*/}
