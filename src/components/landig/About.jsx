@@ -24,7 +24,7 @@ export default function About() {
         'Cabeamento profissional com padrões TIA/EIA 568, patch panels organizados, conectores RJ45 de qualidade e' +
         ' testes completos de validação para garantir performance máxima.',
       image: cableImageUrl,
-      bgColor: 'bg-zinc-900',
+      bgColor: 'bg-card',
       order: 'md:order-3',
       imageOrder: 'md:order-4',
     },
@@ -35,14 +35,14 @@ export default function About() {
         'Acompanhe em tempo real o status da sua infraestrutura com relatórios detalhados, análise de uso de ' +
         'banda, gerenciamento de dispositivos e compliance de segurança.',
       image: dashboardImageUrl,
-      bgColor: 'bg-zinc-900',
+      bgColor: 'bg-card',
       order: 'md:order-5',
       imageOrder: 'md:order-6',
     },
   ];
 
   return (
-    <section id="about" className="py-20 md:py-32 bg-zinc-950">
+    <section id="about" className="py-20 md:py-32 bg-muted">
       <div className="container space-y-2">
         { features.map(( feature ) => (
           <div key={ feature.id }
@@ -53,28 +53,27 @@ export default function About() {
               <img
                 src={ feature.image }
                 alt={ feature.title }
-                className="p-8 hover:border-blue-900 shadow-lg shadow-border
-               hover:shadow-zinc-500 transition-colors duration-300 bg-zinc-900"
+                className="p-8 shadow-lg shadow-border transition-colors duration-300 bg-card"
               />
             </div>
 
             {/** texto **/}
             <div className={`fade-in-10 ${ feature.order } space-y-4`}>
-              <h3 className="text-4xl md:text-5xl font-bold text-zinc-300">
+              <h3 className="text-4xl md:text-5xl font-bold text-foreground">
                 { feature.title }
               </h3>
               <div className="divide-accent"></div>
               <p>{ feature.description }</p>
               <ul className="space-y-2 pt-4">
-                <li className="flex items-center gap-2 text-zinc-300">
+                <li className="flex items-center gap-2 text-muted-foreground">
                   <span className="w-2 h-2 rounded-full bg-emerald-300"></span>
                   Suporte técnico especializado
                 </li>
-                <li className="flex items-center gap-2 text-zinc-300">
+                <li className="flex items-center gap-2 text-muted-foreground">
                   <span className="w-2 h-2 rounded-full bg-emerald-300"></span>
                   Documentação completa
                 </li>
-                <li className="flex items-center gap-2 text-zinc-300">
+                <li className="flex items-center gap-2 text-muted-foreground">
                   <span className="w-2 h-2 rounded-full bg-emerald-300"></span>
                   Garantia de qualidade
                 </li>
