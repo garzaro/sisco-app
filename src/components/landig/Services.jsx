@@ -49,29 +49,29 @@ const serviceItem = [
 
 export default function Services() {
   return (
-    <section id="services" className="py-20 md:py-32 bg-zinc-900 ">
+    <section id="services" className="py-20 md:py-32 bg-background ">
       <div className=" container mx-auto px-4">
         {/* Section header */}
         <div className="max-w-2xl mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold text-gray-300 mb-4">Serviços</h2>
-          <p className="text-lg text-gray-300">Controle de tecnologia das escolas em um único lugar</p>
+          <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-4">Serviços</h2>
+          <p className="text-lg text-muted-foreground">Controle de tecnologia das escolas em um único lugar</p>
         </div>
         {/** services grid **/}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {serviceItem.map((service, index) => (
             <Card
               key={index}
-              className="p-8 border border-zinc-700 hover:border-blue-900 shadow-lg shadow-border
-               hover:shadow-zinc-500 transition-colors duration-300 bg-zinc-800 "
+              className="p-8 border border-border hover:border-primary shadow-lg shadow-border
+               transition-colors duration-300 bg-card "
             >
               <div className="mb-4">{service.icon}</div>
-              <h3 className="text-xl font-bold text-gray-300 mb-3">{service.title}</h3>
-              <p className="text-gray-300 leading-relaxed">{service.description}</p>
+              <h3 className="text-xl font-bold text-card-foreground mb-3">{service.title}</h3>
+              <p className="text-muted-foreground leading-relaxed">{service.description}</p>
             </Card>
           ))}
         </div>
         {/** divider **/}
-        <div className="mt-20 pt-20 border-t border-gray-500"></div>
+        <div className="mt-20 pt-20 border-t border-border"></div>
       </div>
     </section>
   );
