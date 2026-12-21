@@ -2,9 +2,9 @@ import React from 'react'
 
 export default function Rodape({className = ''}) {
     return (
-        <footer className={`${className}`}>
+        <footer className={`bg-background text-muted-foreground border-t border-border ${className}`}>
             <div>
-                &copy; {new Date().getFullYear()} - Cleber Garzaro. Todos os direitos fudidos.
+                &copy; {new Date().getFullYear()} - Cleber Garzaro. Todos os direitos reservados.
             </div>
         </footer>
     )
