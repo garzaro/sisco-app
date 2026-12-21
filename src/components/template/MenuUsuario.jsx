@@ -1,5 +1,8 @@
 import React from 'react'
 import {
+  Button,
+} from "@/components/ui/button.jsx";
+import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuGroup,
@@ -13,70 +16,63 @@ import {
   DropdownMenuSubTrigger,
   DropdownMenuTrigger
 } from "../ui/dropdown-menu.jsx";
-import {ChevronRightIcon} from "lucide-react";
+import {ChevronRightIcon, UserRound} from "lucide-react";
+import {useAuth} from "@/auth/useAuth.jsx";
+import * as messages from "@/components/toastr/toastr.js";
+
+
+/**
+ * to-list
+ * [] APos o logout o token XSRF continua no navegador.
+ * [] Ao fazer logout o token XSRF deve ser removido do navegador.
+ * **/
 
 export default function MenuUsuario() {
+  const {loggedUser, logout} = useAuth();
+  const email = loggedUser?.email;
+
+  const handleLogout = async () => {
+    try {
+      await logout();
+    } catch {
+      messages.errorSaveMessage("Não foi possível encerrar a sessão. Tente novamente.");
+    }
+  };
+
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <div
-          className="
-          flex items-center justify-center
-          cursor-pointer w-12 h-12 bg-purple-500/60
-           rounded-full px-2 py-2">
-
-          <span className="font-semibold">CG</span>
-        </div>
+        <Button
+          variant="secondary"
+          size="icon"
+          aria-label={email ? `Conta de ${email}` : "Abrir menu da conta"}
+        >
+          <UserRound />
+        </Button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent className="w-56" align="start">
-        <DropdownMenuLabel>My Account</DropdownMenuLabel>
+      <DropdownMenuContent className="w-64" align="end">
+        <DropdownMenuLabel className="break-all">
+          {email || "Usuário"}
+        </DropdownMenuLabel>
         <DropdownMenuGroup>
           <DropdownMenuItem>
-            Profile
-            <ChevronRightIcon className="ml-auto h-4 w-4" />
+            Perfil
             <DropdownMenuShortcut>⇧⌘P</DropdownMenuShortcut>
           </DropdownMenuItem>
+
           <DropdownMenuItem>
-            Billing
-            <ChevronRightIcon className="ml-auto h-4 w-4" />
-            <DropdownMenuShortcut>⌘B</DropdownMenuShortcut>
-          </DropdownMenuItem>
-          <DropdownMenuItem>
-            Settings
+            Configurações
             <DropdownMenuShortcut>⌘S</DropdownMenuShortcut>
           </DropdownMenuItem>
-          <DropdownMenuItem>
-            Keyboard shortcuts
-            <DropdownMenuShortcut>⌘K</DropdownMenuShortcut>
-          </DropdownMenuItem>
         </DropdownMenuGroup>
-        <DropdownMenuSeparator />
-        <DropdownMenuGroup>
-          <DropdownMenuItem>Team</DropdownMenuItem>
-          <DropdownMenuSub>
-            <DropdownMenuSubTrigger>Invite users</DropdownMenuSubTrigger>
-            <DropdownMenuPortal>
-              <DropdownMenuSubContent>
-                <DropdownMenuItem>Email</DropdownMenuItem>
-                <DropdownMenuItem>Message</DropdownMenuItem>
-                <DropdownMenuSeparator />
-                <DropdownMenuItem>More...</DropdownMenuItem>
-              </DropdownMenuSubContent>
-            </DropdownMenuPortal>
-          </DropdownMenuSub>
-          <DropdownMenuItem>
-            New Team
-            <DropdownMenuShortcut>⌘+T</DropdownMenuShortcut>
-          </DropdownMenuItem>
-        </DropdownMenuGroup>
+
         <DropdownMenuSeparator />
         <DropdownMenuItem>GitHub</DropdownMenuItem>
-        <DropdownMenuItem>Support</DropdownMenuItem>
+        <DropdownMenuItem>Suporte</DropdownMenuItem>
         <DropdownMenuItem disabled>API</DropdownMenuItem>
         <DropdownMenuSeparator />
-        <DropdownMenuItem>
-          Log out
-          <DropdownMenuShortcut>⇧⌘Q</DropdownMenuShortcut>
+        <DropdownMenuItem onSelect={handleLogout}>
+          Sair
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
