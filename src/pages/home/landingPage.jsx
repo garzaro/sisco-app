@@ -8,7 +8,7 @@ import Footer from "@/components/landig/Footer.jsx";
 export default function LandingPage() {
   return (
     // boxed - meu boxed - flex flex-1 flex-col min-h-screen
-    <div className="min-h-screen bg-zinc-800">
+    <div className="min-h-screen bg-background">
       <>
         <Hero />
         <Services />
