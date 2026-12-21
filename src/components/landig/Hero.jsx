@@ -11,7 +11,7 @@ export default function Hero() {
   }
 
   return (
-    <section className="relative overflow-hidden bg-zinc-900 ">
+    <section className="relative overflow-hidden bg-background ">
 
       {/* Background Pattern - Subtle decorative element */}
       <div className="absolute inset-0 opacity-5">
@@ -41,7 +41,7 @@ export default function Hero() {
             {/*<p className="text-red-500">CONTINUAR COM ESTA AREA VER MELHOR TEXTO - VER O QUE FIZ EM MANUS</p>*/}
             {/* Main Headline */}
             <div className="space-y-4">
-              <h1 className="text-5xl md:text-6xl font-bold text-slate-300 leading-tight">
+              <h1 className="text-5xl md:text-6xl font-bold text-foreground leading-tight">
                 Infraestrutura Escolar de {' '}
                 <span className="text-emerald-600">Excelência</span>
               </h1>
@@ -56,8 +56,7 @@ export default function Hero() {
             <div className="flex flex-col sm:flex-row gap-4 pt-4">
               <Button
                 size="lg"
-                className="bg-emerald-50 hover:bg-slate-100 text-zinc-900 font-semibold rounded-3xl transition-all
-                 duration-300 hover:shadow-lg hover:-translate-y-0.5"
+                className="font-semibold rounded-3xl transition-all duration-300 hover:shadow-lg hover:-translate-y-0.5"
                 onClick={handleLogin}
               >
                 Acessar Sistema
@@ -66,26 +65,25 @@ export default function Hero() {
               <Button
                 size="lg"
                 variant="outline"
-                className="border-2 border-slate-800 hover:border-slate-900 text-slate-300 font-semibold
-                rounded-3xl transition-all duration-300"
+                className="border-2 font-semibold rounded-3xl transition-all duration-300"
               >
                 Saiba Mais
               </Button>
             </div>
 
             {/* Stats */}
-            <div className="grid grid-cols-3 gap-6 pt-8 border-t border-slate-200">
+            <div className="grid grid-cols-3 gap-6 pt-8 border-t border-border">
               <div className="space-y-2">
-                <div className="text-3xl font-bold text-slate-300">0+</div>
-                <p className="text-sm text-slate-300">Escolas Ativas</p>
+                <div className="text-3xl font-bold text-foreground">0+</div>
+                <p className="text-sm text-muted-foreground">Escolas Ativas</p>
               </div>
               <div className="space-y-2">
-                <div className="text-3xl font-bold text-slate-300">0+</div>
-                <p className="text-sm text-slate-300">Escolas</p>
+                <div className="text-3xl font-bold text-foreground">0+</div>
+                <p className="text-sm text-muted-foreground">Escolas</p>
               </div>
               <div className="space-y-2">
-                <div className="text-3xl font-bold text-slate-300">99.9%</div>
-                <p className="text-sm text-slate-300">Disponibilidade</p>
+                <div className="text-3xl font-bold text-foreground">99.9%</div>
+                <p className="text-sm text-muted-foreground">Disponibilidade</p>
               </div>
             </div>
           </div>
@@ -98,62 +96,62 @@ export default function Hero() {
             {/* Feature Cards - Floating Animation */}
             <div className="relative w-full max-w-md space-y-6">
               {/* Card 1 - Notas */}
-              <div className="group p-6 bg-white rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300
-               hover:-translate-y-1 border border-slate-100 animate-slide-up" style={{ animationDelay: '0.1s' }}
+              <div className="group p-6 bg-card rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300
+               hover:-translate-y-1 border border-border animate-slide-up" style={{ animationDelay: '0.1s' }}
               >
                 <div className="flex items-start gap-4">
                   <div className="p-3 bg-blue-100 rounded-lg group-hover:bg-blue-200 transition-colors">
                     <BookOpen className="w-6 h-6 text-blue-600" />
                   </div>
                   <div className="space-y-1">
-                    <h3 className="font-semibold text-slate-900">Anotações e relatórios</h3>
-                    <p className="text-sm text-slate-600">Acompanhe suas anotações e emita relatórios</p>
+                    <h3 className="font-semibold text-card-foreground">Anotações e relatórios</h3>
+                    <p className="text-sm text-muted-foreground">Acompanhe suas anotações e emita relatórios</p>
                   </div>
                 </div>
               </div>
 
               {/* Card 2 - Frequência */}
-              <div className="group p-6 bg-white rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300
-               hover:-translate-y-1 border border-slate-100 animate-slide-up" style={{ animationDelay: '0.2s' }}>
+              <div className="group p-6 bg-card rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300
+               hover:-translate-y-1 border border-border animate-slide-up" style={{ animationDelay: '0.2s' }}>
                 <div className="flex items-start gap-4">
                   <div className="p-3 bg-emerald-100 rounded-lg group-hover:bg-emerald-200 transition-colors">
                     <Home className="w-6 h-6 text-emerald-600" />
                   </div>
                   <div className="space-y-1">
-                    <h3 className="font-semibold text-slate-900">Acompanhamento</h3>
-                    <p className="text-sm text-slate-600">Controle de problemas de ''</p>
+                    <h3 className="font-semibold text-card-foreground">Acompanhamento</h3>
+                    <p className="text-sm text-muted-foreground">Controle de problemas de ''</p>
                   </div>
                 </div>
               </div>
 
               {/* Card 3 - Progresso */}
-              <div className="group p-6 bg-white rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300
-              hover:-translate-y-1 border border-slate-100 animate-slide-up" style={{ animationDelay: '0.3s' }}>
+              <div className="group p-6 bg-card rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300
+              hover:-translate-y-1 border border-border animate-slide-up" style={{ animationDelay: '0.3s' }}>
                 <div className="flex items-start gap-4">
                   <div className="p-3 bg-amber-100 rounded-lg group-hover:bg-amber-200 transition-colors">
                     <TrendingUpIcon className="w-6 h-6 text-amber-600" />
                   </div>
                   <div className="space-y-1">
-                    <h3 className="font-semibold text-slate-900">Progresso Atendimento</h3>
-                    <p className="text-sm text-slate-600">Visualize o desenvolvimento</p>
+                    <h3 className="font-semibold text-card-foreground">Progresso Atendimento</h3>
+                    <p className="text-sm text-muted-foreground">Visualize o desenvolvimento</p>
                   </div>
                 </div>
               </div>
 
-              <div className="group p-6 bg-white rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300
-              hover:-translate-y-1 border border-slate-100 animate-slide-up" style={{ animationDelay: '0.2s' }}>
+              <div className="group p-6 bg-card rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300
+              hover:-translate-y-1 border border-border animate-slide-up" style={{ animationDelay: '0.2s' }}>
                 <div className="flex items-start gap-4">
                   <div className="p-3 bg-emerald-100 rounded-lg group-hover:bg-emerald-200 transition-colors">
                     <Home className="w-6 h-6 text-emerald-600" />
                   </div>
                   <div className="space-y-1">
-                    <h3 className="font-semibold text-slate-900">Serviços Completos</h3>
-                    <p className="text-sm text-slate-600">Formatação e configuração de computadores</p>
-                    <p className="text-sm text-slate-600">Instalação de impressoras em rede e local</p>
-                    <p className="text-sm text-slate-600">Cabeamento e configuração de rede</p>
-                    <p className="text-sm text-slate-600">Cabeamento e configuração de rede</p>
-                    <h3 className="font-semibold text-slate-900">Instalação de Softwares</h3>
-                    <p className="text-sm text-slate-600">Implantação de ferramentas educacionais, 
+                    <h3 className="font-semibold text-card-foreground">Serviços Completos</h3>
+                    <p className="text-sm text-muted-foreground">Formatação e configuração de computadores</p>
+                    <p className="text-sm text-muted-foreground">Instalação de impressoras em rede e local</p>
+                    <p className="text-sm text-muted-foreground">Cabeamento e configuração de rede</p>
+                    <p className="text-sm text-muted-foreground">Cabeamento e configuração de rede</p>
+                    <h3 className="font-semibold text-card-foreground">Instalação de Softwares</h3>
+                    <p className="text-sm text-muted-foreground">Implantação de ferramentas educacionais, 
                       pacotes de escritório e sistemas de gestão escolar e configuração de rede</p>
                   </div>
                 </div>
@@ -164,9 +162,9 @@ export default function Hero() {
       </div>
 
       {/* Divider - Diagonal Cut */}
-      <div className="relative h-16 md:h-24 bg-white overflow-hidden">
+      <div className="relative h-16 md:h-24 bg-background overflow-hidden">
         <svg
-          className="absolute bottom-0 left-0 w-full h-full text-slate-50"
+          className="absolute bottom-0 left-0 w-full h-full text-muted"
           viewBox="0 0 1200 120"
           preserveAspectRatio="none"
         >
