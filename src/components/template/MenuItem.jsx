@@ -6,7 +6,7 @@ export default function MenuItem({ label, to, className='' }) {
     <Link
       to={to}
       className={`
-      block px-4 py-2 items-center hover:bg-zinc-800
+      block px-4 py-2 items-center text-foreground hover:bg-accent hover:text-accent-foreground
       rounded-full w-32 h-10 border-b border-transparent
       hover:border-red-500 text-center
       ${className}

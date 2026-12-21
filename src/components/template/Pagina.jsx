@@ -3,8 +3,6 @@ import Cabecalho from "./Cabecalho.jsx"
 import Menu from "./Menu.jsx"
 import Rodape from "./Rodape.jsx"
 import {Outlet} from "react-router-dom";
-import Header from "@/components/landig/Header.jsx";
-import LandingPage from "@/pages/home/landingPage.jsx";
 
 /**
  * Componente principal da pagina
@@ -19,23 +17,18 @@ import LandingPage from "@/pages/home/landingPage.jsx";
  * [x] conteudo a direita
  * **/
 
-export default function Pagina() {
+export default function Pagina({ children }) {
   return (
     <div className="flex flex-col min-h-screen">
-      {/*<Cabecalho className="h-20" />*/}
-      <Header/>
-      {/*<LandingPage />*/}
-      {/*corpo da pagina*/}
+      <Cabecalho className="min-h-20" />
       <div className="flex flex-1 boxed">
-        {/*hidden*/}
-        {/*<Menu className="hidden lg:block lg:w-64 xl:w-72 bg-zinc-900" />*/}
-        {/*conteudo principal*/}
-        <main className="flex-1 bg-zinc-900 p-4">
-          {/* aqui o React Router renderiza a rota filha com Outlet */}
+        <Menu className="hidden lg:block lg:w-64 xl:w-72" />
+        <main className="flex-1 bg-background p-4 text-foreground">
+          {children}
           <Outlet />
         </main>
       </div>
-      {/*<Rodape className="h-20" />*/}
+      <Rodape className="px-7 py-4" />
     </div>
   )
 }

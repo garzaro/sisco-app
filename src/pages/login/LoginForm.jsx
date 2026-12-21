@@ -16,6 +16,7 @@ import {useAuth} from "@/auth/useAuth.jsx";
 
 /**
  * TODO-LIST
+ * link https://claude.ai/chat/a5df8218-5624-4d9a-8b87-3a455dbfcab2
  * criar tela de login de alto nível, equilibrar segurança, usabilidade (UX) e acessibilidade.
  * O objetivo é tornar o acesso o mais fluido possível para o usuário legítimo e o mais difícil possível para atacantes.
  * Lista dividida entre o que é essencial e o que agrega valor à experiência:
@@ -77,7 +78,6 @@ function LoginForm () {
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
-  const destinationBack = location.state?.from?.pathname || '/home';
 
   /**
    * @param removerItem - limpe a chave antiga
@@ -94,7 +94,7 @@ function LoginForm () {
         const user = response.data;
         login( user );
         reset();
-        setTimeout(() => navigate(destinationBack,{replace: true}), 2000);
+        setTimeout(() => navigate('/home', {replace: true}), 2000);
         messages.successMessage(response.data?.message || response.data?.status );
     }).catch(err => {
       setLoading( false );

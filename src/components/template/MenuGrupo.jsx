@@ -18,7 +18,7 @@ export default function MenuGrupo({ label, children, className = '' }) {
         <div
           className={`
           flex flex-col gap-2 mb-2
-          border-b border-zinc-700 pb-4
+          border-b border-border pb-4
           ${ className }
         `}>
           <NavigationMenu>
@@ -26,7 +26,7 @@ export default function MenuGrupo({ label, children, className = '' }) {
               <NavigationMenuItem>
                 <NavigationMenuTrigger
                   className="
-                  px-4 py-2 items-center hover:bg-zinc-800
+                  px-4 py-2 items-center text-foreground hover:bg-accent hover:text-accent-foreground
                   rounded-full w-32 h-10 border-b-1 border-transparent
                   hover:border-red-500 text-center
                   ">

@@ -4,7 +4,7 @@ import MenuItem from "./MenuItem.jsx";
 
 export default function Menu({className = ''}) {
   return (
-    <aside className={`py-7 px-7 bg-zinc-900 border-r" ${className}>`}>
+    <aside className={`py-7 px-7 bg-background text-foreground border-r border-border ${className}`}>
       <nav className="flex flex-col gap-4">
 
         <MenuGrupo label="Escola">
