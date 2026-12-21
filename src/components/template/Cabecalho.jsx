@@ -1,8 +1,7 @@
 import React from 'react'
 import Logo from "./Logo.jsx";
 import MenuUsuario from "./MenuUsuario.jsx";
-import Header from "@/components/landig/Header.jsx";
-import LandingPage from "@/pages/home/landingPage.jsx";
+import SeletorTema from "@/components/SeletorTema.jsx";
 
 export default function Cabecalho({ className }) {
   return (
@@ -10,14 +9,16 @@ export default function Cabecalho({ className }) {
       className={`
       w-full
       flex items-center
-      px-7 border-b border-zinc-800
+      px-7 border-b border-border bg-background text-foreground
       justify-between
       ${ className }`}
     >
-      <nav className="flex justify-between items-center gap-2 boxed">
-        <Header />
+      <nav className="flex w-full justify-between items-center gap-4 boxed">
         <Logo />
-        {/*<MenuUsuario/>*/}
+        <div className="flex items-center gap-3">
+          <SeletorTema />
+          <MenuUsuario />
+        </div>
       </nav>
     </header>
     )
