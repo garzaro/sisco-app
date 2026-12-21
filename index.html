@@ -5,6 +5,21 @@
     <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>sisco-app</title>
+    <script>
+      (function () {
+        var valid = ['light', 'dark', 'system'];
+        var preference;
+        try { preference = localStorage.getItem('sisco-theme'); } catch (e) {}
+        if (valid.indexOf(preference) === -1) preference = 'system';
+
+        var resolved = preference;
+        if (preference === 'system') {
+          try { resolved = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }
+          catch (e) { resolved = 'light'; }
+        }
+        document.documentElement.classList.toggle('dark', resolved === 'dark');
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
