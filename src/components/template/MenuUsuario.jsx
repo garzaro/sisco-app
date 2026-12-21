@@ -42,6 +42,12 @@ export default function MenuUsuario() {
           {email || "Usuário"}
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
+        <DropdownMenuItem>
+          Perfil
+        </DropdownMenuItem>
+        <DropdownMenuItem>
+          Configuração
+        </DropdownMenuItem>
         <DropdownMenuItem onSelect={handleLogout}>
           Sair
         </DropdownMenuItem>
