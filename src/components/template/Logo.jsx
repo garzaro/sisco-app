@@ -13,11 +13,11 @@ export default function Logo({ className }) {
         <div className="w-10 h-10 bg-linear-to-br from-blue-900 to-blue-700 rounded flex items-center
          justify-center"
         >
-          <span className="text-zinc-200 font-bold text-lg" style={{ fontFamily: "Poppins" }}>
+          <span className="text-primary-foreground font-bold text-lg" style={{ fontFamily: "Poppins" }}>
             SE
           </span>
         </div>
-        <span className="font-bold text-gray-200 text-lg" style={{ fontFamily: "Poppins" }}>
+        <span className="font-bold text-foreground text-lg" style={{ fontFamily: "Poppins" }}>
           Sistema Consulta Escolar
         </span>
       </div>
