@@ -1,17 +1,10 @@
 import React from 'react'
-import {ChevronLeftIcon, ChevronRight, ChevronRightIcon} from "lucide-react";
+import {ChevronDownIcon} from "lucide-react";
 import {
   DropdownMenu,
   DropdownMenuContent, DropdownMenuItem,
-  DropdownMenuLabel, DropdownMenuSeparator,
   DropdownMenuTrigger
 } from "@/components/ui/dropdown-menu.jsx";
-import {
-  NavigationMenu, NavigationMenuContent,
-  NavigationMenuItem,
-  NavigationMenuList,
-  NavigationMenuTrigger
-} from "@/components/ui/navigation-menu.jsx";
 
 export default function MenuGrupo({ label, children, className = '' }) {
     return (
@@ -21,25 +14,23 @@ export default function MenuGrupo({ label, children, className = '' }) {
           border-b border-border pb-4
           ${ className }
         `}>
-          <NavigationMenu>
-            <NavigationMenuList className="flex-wrap">
-              <NavigationMenuItem>
-                <NavigationMenuTrigger
-                  className="
+          <DropdownMenu>
+            <DropdownMenuTrigger
+              className="
                   px-4 py-2 items-center text-foreground hover:bg-accent hover:text-accent-foreground
-                  rounded-full w-32 h-10 border-b-1 border-transparent
+                  rounded-full w-32 h-10 border-b border-transparent
                   hover:border-red-500 text-center
-                  ">
-                  {label}
-                </NavigationMenuTrigger>
-                <NavigationMenuContent>
-                  <span>
-                    {children}
-                  </span>
-                </NavigationMenuContent>
-              </NavigationMenuItem>
-            </NavigationMenuList>
-          </NavigationMenu>
+                  inline-flex justify-center gap-2 group">
+              {label}
+              <ChevronDownIcon
+                className="size-4 rotate-[-90deg] transition-transform group-data-[state=open]:rotate-0"
+                aria-hidden="true"
+              />
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="start" className="flex flex-col">
+              {children}
+            </DropdownMenuContent>
+          </DropdownMenu>
 
           {/*<span className="flex items-center text-zinc-300 font-semibold">*/}
           {/*  {label}*/}
