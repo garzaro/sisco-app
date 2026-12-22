@@ -1,50 +1,41 @@
-# React + Vite
+# Sisco App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Frontend web do Sisco, sistema de gestão escolar. É uma aplicação React 19 + Vite 7 que consome exclusivamente a API REST do projeto Sisco Backend (Spring Boot).
 
-Currently, two official plugins are available:
+O Sisco App cuida da apresentação, navegação, interação, autenticação junto à API e preferências de interface, como o tema. Regras de negócio, persistência, validação definitiva, autorização e geração de tokens pertencem ao backend.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Pré-requisitos
 
-## React Compiler
+- Node.js e npm instalados.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Comandos
 
-## Expanding the ESLint configuration
+| Comando | Efeito |
+| --- | --- |
+| `npm run dev` | Inicia o servidor de desenvolvimento na porta 3000. |
+| `npm run build` | Gera o build de produção em `dist/`. |
+| `npm run lint` | Executa o ESLint no projeto. |
+| `npm run preview` | Serve localmente o build de produção. |
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Não há script de testes nem checagem de tipos configurados.
 
----
-### Estrutura de pastas e arquivos do projeto
+## Organização
 
-src/  
-├── app/  
-│   ├── home.jsx  
-│   └── Usuario/  
-│       └── CadastrarUsuario.jsx  
-├── components/  
-│   └── template/  
-│       ├── Cabecalho.jsx  
-│       ├── Rodape.jsx  
-│       ├── Menu.jsx  
-│       ├── MenuGrupo.jsx  
-│       ├── MenuItem.jsx  
-│       └── Pagina.jsx  
-└── App.jsx  
-└── main.jsx
----
+- `src/main/` — bootstrap da aplicação.
+- `src/routes/` — rotas públicas e protegidas.
+- `src/layout/` — layouts público e privado; ambos usam o mesmo Header.
+- `src/pages/` — telas da aplicação.
+- `src/components/` — componentes de interface, formulários e utilitários visuais.
+- `src/app/` — cliente HTTP e serviços de integração com a API.
+- `src/auth/` — contexto e provedor de autenticação.
+- `src/contexts/` e `src/hooks/` — estado global e hooks, incluindo o tema.
+- `styles/` — tokens e estilos globais do Tailwind CSS v4.
 
-### Entidades
+A comunicação com a API usa a instância do Axios em `src/app/api/db-connection.js` e os serviços em `src/app/service/`. Componentes de interface não fazem requisições diretas.
 
-Escola      
-     ├── nome   
-     ├── codigo  
-     ├── email  
-     ├── telefone  
-     ├── municipio  
-     └──
+## Documentação
 
-- Escola 
+- [Tecnologias do projeto](docs/tecnologias/README.md) — dependências, versões, uso e fichas por tecnologia.
+- [Gerenciamento de tema](docs/tema.md) — preferência, tema efetivo, persistência e fluxo de aplicação.
 
-### Para dar quebra de linha dar dois espaços no final da linha e dar enter
+Requisitos e decisões são mantidos no OpenSpec: `openspec/specs/` e `openspec/changes/`. Toda alteração passa pelo fluxo OpenSpec descrito em `AGENTS.md`.
