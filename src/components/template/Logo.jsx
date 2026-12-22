@@ -9,16 +9,16 @@ export default function Logo({ className }) {
       {/*</div>*/}
 
       {/**logo**/}
-      <div className={`flex items-center gap-2 ${className}`}>
-        <div className="w-10 h-10 bg-linear-to-br from-blue-900 to-blue-700 rounded flex items-center
+      <div className={`flex min-w-0 shrink items-center gap-1 sm:gap-2 ${className}`}>
+        <div className="size-8 shrink-0 bg-linear-to-br lg:size-10 from-blue-900 to-blue-700 rounded flex items-center
          justify-center"
         >
-          <span className="text-primary-foreground font-bold text-lg" style={{ fontFamily: "Poppins" }}>
-            SE
+          <span className="text-primary-foreground font-bold text-sm lg:text-lg" style={{ fontFamily: "Poppins" }}>
+            SCE
           </span>
         </div>
-        <span className="font-bold text-foreground text-lg" style={{ fontFamily: "Poppins" }}>
-          Sistema Consulta Escolar
+        <span className="whitespace-nowrap font-bold text-foreground text-xs sm:text-sm lg:text-lg" style={{ fontFamily: "Poppins" }}>
+          Sistema Consulta Escola
         </span>
       </div>
     </>
