@@ -75,7 +75,7 @@ function NavigationMenuTrigger({
       {...props}>
       {children}{" "}
       <ChevronDownIcon
-        className="relative top-[1px] ml-7 size-4 transition duration-100 group-data-[state=closed]:rotate-270"
+        className="relative top-px ml-7 size-4 transition duration-100 group-data-[state=closed]:rotate-270"
         aria-hidden="true" />
     </NavigationMenuPrimitive.Trigger>
   );
@@ -133,9 +133,9 @@ function NavigationMenuViewport({
           "origin-top-center bg-popover text-popover-foreground " +
           "data-[state=open]:animate-in data-[state=closed]:animate-out " +
           "data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-90 " +
-          "relative mt-1.5 h-[var(--radix-navigation-menu-viewport-height)] " +
+          "relative mt-1.5 h-(--radix-navigation-menu-viewport-height) " +
           "w-full overflow-hidden rounded-md border shadow " +
-          "md:w-[var(--radix-navigation-menu-viewport-width)]",
+          "md:w-(--radix-navigation-menu-viewport-width)",
           className
         )}
         {...props} />
