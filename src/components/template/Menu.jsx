@@ -2,29 +2,29 @@ import React from 'react'
 import MenuGrupo from "./MenuGrupo.jsx";
 import MenuItem from "./MenuItem.jsx";
 
-export default function Menu({className = ''}) {
+export default function Menu({className = '', onNavigate}) {
   return (
     <aside className={`py-7 px-7 bg-background text-foreground border-r border-border ${className}`}>
       <nav className="flex flex-col gap-4">
 
         <MenuGrupo label="Escola">
-          <MenuItem label="Consultar" />
-          <MenuItem label="Cadastrar" to="cadastrar-escola"/>
+          <MenuItem onClick={onNavigate} label="Consultar" />
+          <MenuItem onClick={onNavigate} label="Cadastrar" to="cadastrar-escola"/>
         </MenuGrupo>
 
         <MenuGrupo label="Diretor">
-          <MenuItem label="Consultar" />
-          <MenuItem label="Cadastrar" to="cadastrar-diretor"/>
+          <MenuItem onClick={onNavigate} label="Consultar" />
+          <MenuItem onClick={onNavigate} label="Cadastrar" to="cadastrar-diretor"/>
         </MenuGrupo>
 
         <MenuGrupo label="Provedor">
-          <MenuItem label="Consultar" />
-          <MenuItem label="Cadastrar" to="cadastrar-provedor" />
+          <MenuItem onClick={onNavigate} label="Consultar" />
+          <MenuItem onClick={onNavigate} label="Cadastrar" to="cadastrar-provedor" />
         </MenuGrupo>
 
         <MenuGrupo label="Usuario">
-          <MenuItem label="Cadastrar" to="cadastrar-usuario" />
-          <MenuItem label="Login" to="login-form" />
+          <MenuItem onClick={onNavigate} label="Cadastrar" to="cadastrar-usuario" />
+          <MenuItem onClick={onNavigate} label="Login" to="login-form" />
         </MenuGrupo>
         
       </nav>
