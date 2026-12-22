@@ -50,6 +50,7 @@ import {Tooltip} from "@mui/material";
  * [x] Exibir mensagens de erro próximas aos campos
  * [x] Impedir envio enquanto houver erros
  * [x] (Opcional) Validação em tempo real (onChange ou onBlur)
+ * [] Se servidor off line retornar mensagem de erro
  *
  * 4. Funcionalidades Principais**
  * [x] Controlar os valores de cada campo via estado
