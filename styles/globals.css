@@ -209,7 +209,7 @@
 @layer utilities {
     .boxed{
         @apply mx-auto lg:max-w-5xl xl:max-w-7xl w-full;
-        @apply px-7 xl:px-0
+        @apply ml-7 px-10 xl:px-0
     }
 }
 @layer components {
