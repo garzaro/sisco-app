@@ -1,4 +1,4 @@
-import React from "react"
+import React, { useState } from "react"
 import Cabecalho from "./Cabecalho.jsx"
 import Menu from "./Menu.jsx"
 import Rodape from "./Rodape.jsx"
@@ -18,9 +18,24 @@ import {Outlet} from "react-router-dom";
  * **/
 
 export default function Pagina({ children }) {
+  const [menuAberto, setMenuAberto] = useState(false)
+
   return (
     <div className="flex flex-col min-h-screen">
-      <Cabecalho className="min-h-20" />
+      <Cabecalho
+        className="min-h-20"
+        menuAberto={menuAberto}
+        onAlternarMenu={() => setMenuAberto((aberto) => !aberto)}
+      />
+      <div
+        id="menu-navegacao-mobile"
+        className={`${menuAberto ? "block" : "hidden"} lg:hidden`}
+      >
+        <Menu
+          className="w-full border-b border-border"
+          onNavigate={() => setMenuAberto(false)}
+        />
+      </div>
       <div className="flex flex-1 boxed">
         <Menu className="hidden lg:block lg:w-64 xl:w-72" />
         <main className="flex-1 bg-background p-4 text-foreground">
