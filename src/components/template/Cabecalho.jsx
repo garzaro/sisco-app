@@ -2,20 +2,34 @@ import React from 'react'
 import Logo from "./Logo.jsx";
 import MenuUsuario from "./MenuUsuario.jsx";
 import SeletorTema from "@/components/SeletorTema.jsx";
+import { Menu as MenuIcon, X as CloseIcon } from "lucide-react";
+import { Button } from "@/components/ui/button.jsx";
 
-export default function Cabecalho({ className }) {
+export default function Cabecalho({ className, menuAberto, onAlternarMenu }) {
   return (
     <header
       className={`
       w-full
       flex items-center
-      px-7 border-b border-border bg-background text-foreground
+      px-2 sm:px-7 border-b border-border bg-background text-foreground
       justify-between
       ${ className }`}
     >
-      <nav className="flex w-full justify-between items-center gap-4 boxed">
+      <nav className="flex w-full justify-between items-center gap-1 sm:gap-4 boxed">
         <Logo />
-        <div className="flex items-center gap-3">
+        <div className="flex shrink-0 items-center gap-1 sm:gap-3">
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon"
+            className="lg:hidden"
+            aria-label={menuAberto ? "Fechar menu de navegação" : "Abrir menu de navegação"}
+            aria-expanded={menuAberto}
+            aria-controls="menu-navegacao-mobile"
+            onClick={onAlternarMenu}
+          >
+            {menuAberto ? <CloseIcon aria-hidden="true" /> : <MenuIcon aria-hidden="true" />}
+          </Button>
           <SeletorTema />
           <MenuUsuario />
         </div>
