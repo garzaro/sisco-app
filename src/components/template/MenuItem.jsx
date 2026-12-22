@@ -1,10 +1,11 @@
 import React from "react"
 import { Link } from "react-router-dom"
 
-export default function MenuItem({ label, to, className='' }) {
+export default function MenuItem({ label, to, className='', onClick }) {
   return (
     <Link
       to={to}
+      onClick={onClick}
       className={`
       block px-4 py-2 items-center text-foreground hover:bg-accent hover:text-accent-foreground
       rounded-full w-32 h-10 border-b border-transparent
