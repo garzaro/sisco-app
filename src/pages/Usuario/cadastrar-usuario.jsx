@@ -178,10 +178,10 @@ function UsuarioCreate() {
         </div>
 
         <nav>
-          <span className="text-sm font-semibold text-emerald-600 hover:text-emerald-700 transition-all ">
+          <span className="text-sm font-semibold text-gray-100 hover:text-emerald-700 transition-all ">
             <Tooltip
               title="Se ainda não possui acesso, clique no botão abaixo,
-              crie sua conta e obtenha acesso ao Financas Pessoais."
+              crie sua conta e obtenha acesso ao Sistema de Consulta Escolar."
               placement="right-end"
             >
                 Ainda não tem conta?
@@ -189,7 +189,7 @@ function UsuarioCreate() {
           </span>
           <Link
             to="/cadastrar-usuario"
-            className="text-sm min-h-screen font-semibold hover:text-emerald-700 transition-all"
+            className="text-sm min-h-screen text-gray-300 font-semibold hover:text-gray-100 transition-all"
           >
             <span className="underline"> Cadastre-se </span>
           </Link>
