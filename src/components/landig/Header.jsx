@@ -4,7 +4,7 @@ import {Button} from "@/components/ui/button.jsx";
 import {Menu, X} from "lucide-react";
 import SeletorTema from "@/components/SeletorTema.jsx";
 
-export default function Header(){
+export default function Header({ ocultarNavegacao = false }){
 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [ isAuthenticated] = useState(false);
@@ -32,18 +32,20 @@ export default function Header(){
           </div>
 
           {/** navegacao desktop **/}
-          <nav className="hidden md:flex items-center gap-8">
-            { navItems.map(item => (
-              <a
-                key={item.label}
-                href={item.href}
-                className="text-muted-foreground hover:text-foreground transition-colors duration-300
-                text-sm font-medium"
-              >
-                {item.label}
-              </a>
-            ))}
-          </nav>
+          { !ocultarNavegacao && (
+            <nav className="hidden md:flex items-center gap-8">
+              { navItems.map(item => (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  className="text-muted-foreground hover:text-foreground transition-colors duration-300
+                  text-sm font-medium"
+                >
+                  {item.label}
+                </a>
+              ))}
+            </nav>
+          )}
 
           <div className="flex items-center gap-2">
             {/** desktop - botao de login **/}
@@ -84,7 +86,7 @@ export default function Header(){
         { mobileMenuOpen && (
           <div className="md:hidden border-t border-border bg-background">
             <nav className="container mx-auto px-4 py-4 flex flex-col gap-4">
-              { navItems.map((item) => (
+              { !ocultarNavegacao && navItems.map((item) => (
                 <a
                   key={item.label}
                   href={item.href}
