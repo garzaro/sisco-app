@@ -3,7 +3,7 @@ import toastr from "toastr";
 toastr.options = {
   "closeButton": false,
   "debug": false,
-  "newestOnTop": false,
+  "newestOnTop": true,
   "progressBar": true,
   "positionClass": "toast-bottom-center",
   "preventDuplicates": true,
@@ -21,8 +21,28 @@ toastr.options = {
 export function notification(titulo, mensagem, tipo) {
   toastr[tipo](mensagem, titulo);
 }
-export function errorLoginMessage(mensagem) {
-  notification('Erro ao fazer login! ', mensagem, 'error');
+export function errorLoginMessage(error) {
+  const status = error?.response?.status;
+  const mensagemApi = error?.response?.data?.message;
+  let mensagem = mensagemApi;
+
+  if (error?.code === 'LOGIN_BLOCKED') {
+    mensagem = error.message;
+  } else if (status === 401) {
+    mensagem = mensagemApi || 'E-mail ou senha incorretos.';
+  } else if (!error?.response) {
+    mensagem = 'Não foi possível conectar à API. Verifique sua conexão e tente novamente.';
+  } else if (status === 502) {
+    mensagem = 'O gateway não conseguiu alcançar a API. Tente novamente em instantes.';
+  } else if (status === 503) {
+    mensagem = 'A API está temporariamente indisponível. Tente novamente em instantes.';
+  } else if (status === 504) {
+    mensagem = 'A API demorou para responder. Tente novamente em instantes.';
+  } else {
+    mensagem = mensagemApi || 'Não foi possível fazer login. Tente novamente.';
+  }
+
+  notification('Erro ao fazer login!', mensagem, 'error');
 }
 export function errorSaveUserMessage(mensagem) {
   notification('Erro ao cadastrar usuario! ', mensagem, 'error');
