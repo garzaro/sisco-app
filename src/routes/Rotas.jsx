@@ -9,6 +9,7 @@ import Home from "@/pages/home/home.jsx";
 import ProtectedRoute from "@/routes/ProtectedRoute.jsx";
 import PrivateLayout from "@/layout/PrivateLayout.jsx";
 import RedefinirSenha from "@/pages/login/Redefinir-senha.jsx";
+import FooterRedefinicaoSenha from "@/pages/login/FooterRedefinicaoSenha.jsx";
 import EscolaCreate from "@/pages/escola/cadastrar-escola.jsx";
 import DiretorCreate from "@/pages/diretor/cadastro-diretor.jsx";
 import ProvedorCreate from "@/pages/provedor/cadastrar-provedor.jsx";
@@ -31,7 +32,7 @@ import {Navigate} from "react-router";
 
 const AppRoutes = () => {
   return (
-    <AuthProvider>
+
       <Routes>
         {/** ROTA PUBLICA **/}
         <Route
@@ -44,7 +45,14 @@ const AppRoutes = () => {
       />
       <Route path="/sign-in" element={ <LoginForm /> } />
       <Route path="/join/sign-up" element={ <UsuarioCreate /> } />
-      <Route path="/redefinir-senha" element={ <RedefinirSenha /> } />
+      <Route
+        path="/redefinir-senha"
+        element={
+          <PublicLayout ocultarNavegacao rodape={FooterRedefinicaoSenha}>
+            <RedefinirSenha />
+          </PublicLayout>
+        }
+      />
 
       {/** ROTAS PROTEGIDAS **/}
       <Route
@@ -93,7 +101,6 @@ const AppRoutes = () => {
         {/*** Fallback - qualquer rota não mapeada é redirecionada para a raiz ***/}
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
-    </AuthProvider>
   )
 }
 
