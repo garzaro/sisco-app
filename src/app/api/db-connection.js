@@ -6,6 +6,7 @@ const url_base = import.meta.env.VITE_API_BASE_URL;
 
 const CSRF_ENDPOINT = "/api/auth/csrf";
 const REFRESH_ENDPOINT = "/api/auth/refresh";
+const LOGIN_ENDPOINT = "/api/auth/sign-in";
 const METODOS_COM_CSRF = ["post", "put", "delete"];
 
 let renovacaoPromise = null;
@@ -55,7 +56,8 @@ api.interceptors.response.use(
     const status = error.response.status;
     const url = config.url || '';
     // se o status for 401 e a url não for REFRESH_ENDPOINT ou CSRF_ENDPOINT e não tiver sido tentado renovar
-    if (status === 401 && url !== REFRESH_ENDPOINT && url !== CSRF_ENDPOINT && !config._retried401) {
+    if (status === 401 && url !== REFRESH_ENDPOINT && url !== CSRF_ENDPOINT
+      && url !== LOGIN_ENDPOINT && !config._retried401) {
       config._retried401 = true;
 
       try {
