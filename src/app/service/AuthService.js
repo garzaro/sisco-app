@@ -62,7 +62,7 @@ export const AuthService = () => ({
     } catch (error) {
       console.error("Erro ao autenticar:", error);
 
-      if (error.response) {
+      if (error.response?.status === 401) {
         const failedAttempts = (attempt?.failedAttempts || 0) + 1;
         if (failedAttempts >= MAX_LOGIN_ATTEMPTS) {
           const blockedUntil = Date.now() + LOGIN_BLOCK_DURATION_MS;
