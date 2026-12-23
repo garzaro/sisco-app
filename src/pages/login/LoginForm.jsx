@@ -29,7 +29,8 @@ import {useAuth} from "@/auth/useAuth.jsx";
  * [x] Estado de Carregamento (Loading): Desabilitar o botão e mostrar um spinner após o clique para evitar múltiplos envios (Double Submit).
  * [] Localstorage
  * [x] Delay de 2,5s com feedback visual de "Redirecionando..."
- * [] (Opcional) Campo de **foto de perfil / upload de imagem** 
+ * [] (Opcional) Campo de **foto de perfil / upload de imagem**
+ * [] Senha errada ou email errado: Exibir mensagem de erro específica para cada caso, mas não informar qual informação está incorreta.
  *
  * 2. Segurança no Frontend
  * [] Uso de HTTPS: Garantir que a aplicação rode apenas sob protocolo seguro para criptografar os dados em trânsito.
@@ -46,6 +47,7 @@ import {useAuth} from "@/auth/useAuth.jsx";
  * [] Lembrar de mim (Remember Me): Implementar via cookies seguros (HttpOnly e Secure) para manter a sessão ativa conforme a política de segurança.
  * [] Login Social (OAuth2): Botões para "Entrar com Google/Github" agilizam o processo e aumentam a conversão.
  * [] Seria útil implementar um reset() ou um Maps(-1) para voltar à página anterior - botao Voltar ou Cancelar.
+ * [] Em telas menores deixar os elemtnos inline e com font menor no cabeçalho
  *
  * 2. Segurança Avançada e Prevenção
  * [] CAPTCHA Invisível: Implementar (como o reCAPTCHA v3) para bloquear bots sem atrapalhar o usuário humano.
@@ -98,8 +100,7 @@ function LoginForm () {
         messages.successMessage(response.data?.message || response.data?.status );
     }).catch(err => {
       setLoading( false );
-      messages.errorLoginMessage(err.response?.data?.message);
-      console.error("ERRO LOGIN ==> ", err);
+      messages.errorLoginMessage(err);
     });
   };
 
@@ -123,20 +124,20 @@ function LoginForm () {
         </div>
 
         <nav>
-          <span className="text-sm font-semibold text-emerald-600 hover:text-emerald-700 transition-all ">
+          <span className="text-sm font-semibold text-gray-300 hover:text-emerald-200 transition-all ">
             <Tooltip
               title="Se ainda não possui acesso, clique no botão abaixo,
-              crie sua conta e obtenha acesso ao Financas Pessoais."
+              crie sua conta e obtenha acesso ao Sistema de Consulta Escolar."
               placement="right-end"
             >
-                Ainda não tem conta?
+                Ainda não tem conta? &nbsp;
             </Tooltip>
           </span>
           <Link
             to="/join/sign-up"
-            className="text-sm min-h-screen font-semibold hover:text-emerald-700 transition-all"
+            className="text-sm min-h-screen text-gray-300 font-semibold hover:text-emerald-100 transition-all"
           >
-            <span className="underline"> Cadastre-se </span>
+            <span className="underline">Cadastre-se </span>
           </Link>
         </nav>
       </header>
@@ -220,7 +221,7 @@ function LoginForm () {
               {/** esqueceu a senha **/}
               </div>
               <div className="text-zinc-300 font-semibold text-sm">
-                Esqueceu a senha?
+                Esqueceu a senha? &nbsp;
                 <Link to="/redefinir-senha" className="text-sm text-blue-200">
                   Clique aqui.
                 </Link>
