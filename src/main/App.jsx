@@ -3,6 +3,7 @@ import Rotas from "@/routes/Rotas.jsx";
 
 import '../../styles/globals.css';
 import 'swiper/swiper.css';
+import 'toastr/build/toastr.min.css';
 
 function App() {
   return (
