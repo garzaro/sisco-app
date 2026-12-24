@@ -1,4 +1,5 @@
 import ApiServiceClient from "@/app/api/apiClient.js";
+import * as messages from "@/components/toastr/toastr.js";
 
 const usuarioApi = ApiServiceClient('/api/user/sisco');
 
@@ -6,6 +7,7 @@ function UsuarioService() {
   return {
     salvar: (usuario) => {
       return usuarioApi.post('/join/sign-up', usuario);
+      messages.successMessage("Usuário salvo com sucesso. Faça login!");
     },
 
     atualizar: async (usuario) => {
