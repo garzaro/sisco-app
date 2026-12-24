@@ -9,7 +9,7 @@ export default function Menu({className = '', onNavigate}) {
 
         <MenuGrupo label="Escola">
           <MenuItem onClick={onNavigate} label="Consultar" />
-          <MenuItem onClick={onNavigate} label="Cadastrar" to="cadastrar-escola"/>
+          <MenuItem onClick={onNavigate} label="Cadastrar" to="/cadastrar-escola"/>
         </MenuGrupo>
 
         <MenuGrupo label="Diretor">
