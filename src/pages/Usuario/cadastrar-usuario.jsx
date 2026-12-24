@@ -65,6 +65,9 @@ import {Tooltip} from "@mui/material";
  * [x] No erro o spinner ano esta saindo fica permanente
  * [x] Limpar o formulário após cadastro bem-sucedido
  * [x] (Opcional) Redirecionar o usuário após salvar
+ * [] Campo **Perfil / Tipo de usuário** (ex: select: “Administrador”, “Usuário comum”)
+ * [] Campo **Ativo / Inativo** (checkbox ou switch)
+ * [] (Opcional) Campo de **foto de perfil / upload de imagem**
  *
  * 5. Botões e Ações**
  * [x] Form Carroussel - top demais
@@ -151,9 +154,8 @@ function UsuarioCreate() {
     await serviceUsuario.salvar(usuarioPayload)
       .then(response => {
         reset();
-        console.log("Usuario salvo", response);
-        messages.successMessage("Usuário salvo com sucesso. Faça login!");
-        setTimeout(() => navigate('/login-form'), 5000)
+        messages.successMessage(response.data.message);  //|| "Usuário salvo com sucesso. Faça login!"
+        setTimeout(() => navigate('/sign-in'), 5000)
       })
       .catch (err => {
         console.log(err);
