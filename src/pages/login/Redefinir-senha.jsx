@@ -106,7 +106,7 @@ export default function RedefinirSenha() {
                 id="email"
                 type="email"
                 autoComplete="email"
-                placeholder="nome@escola.edu.br"
+                placeholder="nome@dominio.br"
                 aria-invalid={Boolean(errors.email)}
                 aria-describedby={errors.email ? "email-erro" : undefined}
                 className="h-11 rounded-md text-[0.9375rem] text-foreground"
