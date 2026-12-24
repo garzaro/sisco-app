@@ -67,7 +67,7 @@ const AppRoutes = () => {
       />
 
         <Route
-          path="/home"
+          path="/cadastrar-escola"
           element={
             <ProtectedRoute>
               <PrivateLayout>
@@ -78,7 +78,7 @@ const AppRoutes = () => {
         />
 
       <Route
-        path="/cadastrar-escola"
+        path="/cadastrar-diretor"
         element={
           <ProtectedRoute>
             <PrivateLayout>
